@@ -1,20 +1,16 @@
 ---
-const companies = ['Betsson Group', 'SIROC', 'Atos', 'Cognizant', 'EtherMail', 'Aloware', 'DSpot Team'];
+import { getCollection } from 'astro:content';
+import { localeFor } from '../i18n';
+
+const { text } = localeFor(Astro.url);
+const companies = (await getCollection('experience')).sort((first, second) => first.data.order - second.data.order).slice(0, 7);
 ---
 
 <div class="border-y border-hairline">
-  <div
-    class="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:gap-10"
-  >
-    <p class="eyebrow shrink-0">Trusted by teams at</p>
-    <ul class="flex flex-wrap items-center gap-x-8 gap-y-3">
-      {
-        companies.map((c) => (
-          <li class="font-display text-lg text-ink-soft transition-colors duration-200 hover:text-ink">
-            {c}
-          </li>
-        ))
-      }
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-7 lg:flex-row lg:items-center lg:gap-9">
+    <p class="max-w-60 font-mono text-xs text-ink-muted">{text.trusted}</p>
+    <ul class="flex flex-1 flex-wrap items-center gap-x-6 gap-y-3 sm:justify-between">
+      {companies.map(({ data }) => <li class="font-display text-lg font-semibold tracking-tight text-ink-soft">{data.company}</li>)}
     </ul>
   </div>
 </div>

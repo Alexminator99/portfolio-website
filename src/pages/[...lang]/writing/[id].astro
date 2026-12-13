@@ -1,0 +1,24 @@
+---
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { localeFor, localeParams } from '../../../i18n';
+import StoryLayout from '../../../layouts/StoryLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.flatMap((article) => localeParams.map((locale) => ({
+    params: { ...locale, id: article.id }, props: { article },
+  })));
+}
+
+interface Props { article: CollectionEntry<'articles'> }
+const { article }: Props = Astro.props;
+const { lang } = localeFor(Astro.url);
+const { title, description } = article.data;
+const sections = article.data.sections.map(({ heading, body, example }) => ({
+  heading: heading[lang], body: body[lang], example: example?.[lang],
+}));
+const project = await getEntry(article.data.project);
+if (!project) throw new Error(`Missing project for ${article.id}`);
+---
+
+<StoryLayout article project={project} title={title[lang]} description={description[lang]} sections={sections} />

@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  products: CollectionEntry<'projects'>[];
+}
+const { products } = Astro.props;
+---
+
+<div class="studio">
+  <svg class="contours" viewBox="0 0 900 600" fill="none" aria-hidden="true">
+    {Array.from({ length: 38 }, (_, line) => (
+      <path d={`M-60 ${470 + line * 6} C230 ${475 - line * 12} 330 ${300 + line * 18} 540 ${162 + line * 7} S780 ${117 + line * 8} 960 ${-10 + line * 15}`} />
+    ))}
+  </svg>
+  {products.map(({ id, data: { product, name } }) => product && (
+    <a class={product.device} href={`#${id}`} aria-label={name}>
+      {product.device === 'laptop' && (
+        <svg class="wallpaper" viewBox="0 0 600 390" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="dusk" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="var(--color-ochre)" />
+              <stop offset=".45" stop-color="var(--color-copper)" />
+              <stop offset="1" stop-color="var(--color-umber)" />
+            </linearGradient>
+            <linearGradient id="ridge" x1="0" y1=".2" x2=".95" y2=".7">
+              <stop stop-color="var(--color-umber)" />
+              <stop offset=".54" stop-color="var(--color-copper)" />
+              <stop offset="1" stop-color="var(--color-ochre)" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#dusk)" d="M0 0h600v390H0z" />
+          <path fill="url(#ridge)" d="M0 162Q96 188 230 32T600 60V390H0Z" />
+          <path fill="url(#dusk)" d="M0 270C230 200 418 294 600 8V390H0Z" />
+          <path fill="url(#ridge)" d="M0 198C175 480 380 280 600 365V390H0Z" />
+          <path fill="url(#dusk)" d="M0 306Q125 444 600 320V390H0Z" />
+        </svg>
+      )}
+      <Image src={product.preview} alt="" priority quality={90}
+        widths={product.device === 'phone' ? [180, 360, 538] : [400, 800, 1200]}
+        sizes={product.device === 'phone' ? '(max-width: 640px) 25vw, 150px' : '(max-width: 640px) 80vw, 470px'} />
+    </a>
+  ))}
+</div>
+
+<style>
+  .studio {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+    aspect-ratio: 1.4;
+    container-type: inline-size;
+  }
+  .contours {
+    position: absolute;
+    width: 177%;
+    max-width: none;
+    left: -40%;
+    top: -31%;
+    pointer-events: none;
+    stroke: var(--color-accent);
+    stroke-width: 0.9;
+    opacity: 0.26;
+    mask-image: radial-gradient(ellipse, black 12%, transparent 70%);
+  }
+  a {
+    position: absolute;
+    background: var(--color-device);
+    box-shadow: var(--shadow-lift), 0 0 0 0.2cqi var(--color-metal), 0 0 0 0.45cqi var(--color-bezel);
+    transition: translate var(--dur-normal) var(--ease-glide);
+  }
+  a:hover, a:focus-visible { translate: 0 -1.2cqi; }
+  a:focus-visible { outline-offset: 1.2cqi; }
+  a::before, a::after { content: ''; position: absolute; }
+  .laptop {
+    left: 7%;
+    top: 8%;
+    width: 87%;
+    aspect-ratio: 1.53;
+    border-radius: 2.5cqi 2.5cqi 0.5cqi 0.5cqi;
+    display: grid;
+    place-items: center;
+  }
+  .wallpaper {
+    position: absolute;
+    inset: 1.4cqi;
+    height: calc(100% - 3.2cqi);
+    width: calc(100% - 2.8cqi);
+    border-radius: 1.35cqi 1.35cqi 0 0;
+  }
+  .laptop::before {
+    z-index: 1;
+    top: 1.2cqi;
+    width: 16%;
+    height: 3.5%;
+    border-radius: 0 0 0.7cqi 0.7cqi;
+    background: var(--color-device);
+  }
+  .laptop img {
+    position: relative;
+    width: 84%;
+    border-radius: 1.25cqi;
+    box-shadow: var(--shadow-lift);
+  }
+  .laptop::after {
+    top: 100%;
+    width: 115%;
+    height: 3.8%;
+    border-radius: 0.25cqi 0.25cqi 5cqi 5cqi / 0.25cqi 0.25cqi 2cqi 2cqi;
+    background:
+      linear-gradient(90deg, transparent 39%, var(--color-bezel) 40%, var(--color-metal) 42% 58%, var(--color-bezel) 60%, transparent 61%) top / 100% 44% no-repeat,
+      linear-gradient(0deg, var(--color-bezel), var(--color-metal) 80%, var(--color-ink-soft));
+  }
+  .phone {
+    z-index: 2;
+    right: 0;
+    bottom: 1%;
+    width: 25.5%;
+    padding: 0.9cqi;
+    border-radius: 4.7cqi;
+    rotate: 5deg;
+    box-shadow: -2cqi 3cqi 6cqi var(--color-device), 0 0 0 0.3cqi var(--color-bezel), 0 0 0 0.6cqi var(--color-metal);
+  }
+  .phone::before {
+    width: 28%;
+    height: 3.2%;
+    top: 3.5%;
+    left: 36%;
+    border-radius: 1cqi;
+    background: var(--color-device);
+  }
+  .phone img { width: 100%; border-radius: 3.9cqi; }
+</style>

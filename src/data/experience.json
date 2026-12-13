@@ -2,10 +2,13 @@
   {
     "id": "betsson",
     "company": "Betsson Group",
-    "role": "Senior Android Engineer",
-    "dateRange": "Aug 2026 — Present",
-    "location": "Málaga, Spain",
-    "description": "Building scalable, high-availability Android apps, including Betsson Casino y Deportes, on Clean Architecture and SOLID principles. Owning features end to end across modular architecture, reactive state management, and real-time API integrations, while driving reliability through automated testing, performance profiling, and legacy refactoring alongside cross-functional product and engineering teams.",
+    "role": { "en": "Senior Android Engineer", "es": "Ingeniero sénior de Android" },
+    "dateRange": { "en": "Aug 2026 — Present", "es": "Ago 2026 — Actualidad" },
+    "location": { "en": "Málaga, Spain", "es": "Málaga, España" },
+    "description": {
+      "en": "I build Android features for Betsson Casino y Deportes, from real-time API integration to screen state, automated tests and performance profiling.",
+      "es": "Desarrollo funciones de Android para Betsson Casino y Deportes, desde la integración de datos en tiempo real hasta la gestión del estado, las pruebas automáticas y el análisis del rendimiento."
+    },
     "tags": ["Kotlin", "Kotlin Coroutines", "Clean Architecture", "Modularization"],
     "current": true,
     "order": 1
@@ -13,10 +16,13 @@
   {
     "id": "mindguard",
     "company": "MindGuard Group",
-    "role": "Lead Mobile Engineer",
-    "dateRange": "Feb 2026 — Present",
-    "location": "Málaga, Spain",
-    "description": "Leading mobile for MindGuard, a mental-health and habit-building app for Ukrainian veterans built for a hospital-led pilot in Kyiv. It rewards daily physical challenges with real micro-payments and pairs users with weekly accountability buddies. Engineered a cross-platform Kotlin Multiplatform app (Android + iOS) with native Jetpack Compose (Material 3 Expressive) and SwiftUI UIs, a multi-modular Clean Architecture using MVI, and core flows spanning identity verification, AI-verified exercise recording, moderated real-time chat, buddy matching, and a coins-to-payout rewards economy.",
+    "role": { "en": "Lead Mobile Engineer", "es": "Responsable de desarrollo móvil" },
+    "dateRange": { "en": "Feb 2026 — Present", "es": "Feb 2026 — Actualidad" },
+    "location": { "en": "Málaga, Spain", "es": "Málaga, España" },
+    "description": {
+      "en": "I lead Android and iOS development for MindGuard. We share challenge and reward logic across platforms while keeping the workout and chat interfaces native.",
+      "es": "Dirijo el desarrollo de MindGuard para Android e iOS. Compartimos la lógica de retos y recompensas entre plataformas y mantenemos interfaces nativas para los entrenamientos y el chat."
+    },
     "tags": ["Kotlin Multiplatform", "Jetpack Compose", "SwiftUI", "MVI", "Clean Architecture"],
     "current": true,
     "order": 2
@@ -24,10 +30,13 @@
   {
     "id": "atos",
     "company": "Atos",
-    "role": "Android Tech Lead",
-    "dateRange": "Sep 2025 — Aug 2026",
-    "location": "Málaga, Spain",
-    "description": "Led the technical direction and delivery of Android solutions at Atos, building secure, scalable mobile apps aligned with enterprise digital-transformation goals. Defined the mobile architecture and engineering standards (Kotlin, Clean Architecture, SOLID), drove code quality, testing, and performance across the lifecycle, and mentored Android engineers while improving team delivery through Agile practices.",
+    "role": { "en": "Android Tech Lead", "es": "Responsable técnico de Android" },
+    "dateRange": { "en": "Sep 2025 — Aug 2026", "es": "Sep 2025 — Ago 2026" },
+    "location": { "en": "Málaga, Spain", "es": "Málaga, España" },
+    "description": {
+      "en": "I set architecture and testing standards for enterprise Android apps, reviewed performance and mentored engineers on the team.",
+      "es": "Definí los criterios de arquitectura y pruebas para apps empresariales de Android, revisé su rendimiento y acompañé al equipo en su desarrollo técnico."
+    },
     "tags": ["Kotlin", "Jetpack Compose", "Clean Architecture", "Team Lead"],
     "current": false,
     "order": 3
@@ -35,10 +44,13 @@
   {
     "id": "siroc",
     "company": "SIROC",
-    "role": "Mobile Software Engineer",
-    "dateRange": "Oct 2025 — Mar 2026",
-    "location": "Málaga, Spain",
-    "description": "Worked on advanced technology solutions spanning Software Development, AI/ML, VR/AR, Cloud Infrastructure, and Data Analytics at this innovative tech group.",
+    "role": { "en": "Mobile Software Engineer", "es": "Ingeniero de software móvil" },
+    "dateRange": { "en": "Oct 2025 — Mar 2026", "es": "Oct 2025 — Mar 2026" },
+    "location": { "en": "Málaga, Spain", "es": "Málaga, España" },
+    "description": {
+      "en": "I worked on mobile products for Android and iOS, including Chorus, a community for artists and fans.",
+      "es": "Trabajé en productos para Android e iOS como Chorus, una comunidad para artistas y seguidores."
+    },
     "tags": ["Android", "iOS"],
     "current": false,
     "order": 4
@@ -46,10 +58,13 @@
   {
     "id": "aloware",
     "company": "Aloware",
-    "role": "Senior Mobile Engineer",
-    "dateRange": "Sep 2025 — Nov 2025",
-    "location": "Spain",
-    "description": "Led development of native Android (Kotlin/Jetpack Compose) and iOS (Swift/SwiftUI) applications for this fast-growing contact center platform (#27 fastest-growing in the Pacific region). Implemented real-time communication features using the Twilio Voice SDK and WebRTC protocols.",
+    "role": { "en": "Senior Mobile Engineer", "es": "Ingeniero sénior de desarrollo móvil" },
+    "dateRange": { "en": "Sep 2025 — Nov 2025", "es": "Sep 2025 — Nov 2025" },
+    "location": { "en": "Spain", "es": "España" },
+    "description": {
+      "en": "I led native Android and iOS development for a contact center platform and integrated voice calls with Twilio Voice and WebRTC.",
+      "es": "Lideré el desarrollo nativo para Android e iOS de una plataforma de atención al cliente e integré llamadas con Twilio Voice y WebRTC."
+    },
     "tags": ["Kotlin", "Swift", "Twilio", "WebRTC"],
     "current": false,
     "order": 5
@@ -57,10 +72,13 @@
   {
     "id": "cognizant",
     "company": "Cognizant",
-    "role": "Senior Reverse Engineer",
-    "dateRange": "Jun 2025 — Aug 2025",
-    "location": "Barcelona, Spain",
-    "description": "Reverse-engineered mobile applications to detect and review potentially fraudulent activity. Combined static analysis (IDA Pro, Ghidra, JADX) with runtime instrumentation (Frida, LLDB) to uncover deceptive and abusive behavior, then delivered actionable findings to strengthen application integrity.",
+    "role": { "en": "Senior Reverse Engineer", "es": "Especialista sénior en ingeniería inversa" },
+    "dateRange": { "en": "Jun 2025 — Aug 2025", "es": "Jun 2025 — Ago 2025" },
+    "location": { "en": "Barcelona, Spain", "es": "Barcelona, España" },
+    "description": {
+      "en": "I investigated suspected fraud in mobile applications using static and runtime analysis and reported the findings to help teams protect users.",
+      "es": "Investigué posibles fraudes en aplicaciones móviles mediante análisis estático y dinámico. Documenté los hallazgos para ayudar a los equipos a proteger a los usuarios."
+    },
     "tags": ["IDA Pro", "Ghidra", "Frida", "Burp Suite"],
     "current": false,
     "order": 6
@@ -68,10 +86,13 @@
   {
     "id": "ethermail",
     "company": "EtherMail",
-    "role": "Mobile Lead",
-    "dateRange": "Nov 2024 — Jun 2025",
-    "location": "Barcelona, Spain",
-    "description": "Led mobile development for the Web2 & Web3 email platform, building the bridge that brings full inbox ownership, control, and sovereignty back to users.",
+    "role": { "en": "Mobile Lead", "es": "Responsable de desarrollo móvil" },
+    "dateRange": { "en": "Nov 2024 — Jun 2025", "es": "Nov 2024 — Jun 2025" },
+    "location": { "en": "Barcelona, Spain", "es": "Barcelona, España" },
+    "description": {
+      "en": "I led mobile development for an inbox that combines traditional email with wallet-to-wallet messaging.",
+      "es": "Dirigí el desarrollo móvil de una bandeja de entrada que combina el correo electrónico convencional con mensajes entre billeteras digitales."
+    },
     "tags": ["Web3", "Kotlin", "Swift"],
     "current": false,
     "order": 7
@@ -79,10 +100,13 @@
   {
     "id": "aptimyz",
     "company": "Aptimyz",
-    "role": "Lead Mobile Developer",
-    "dateRange": "Oct 2023 — Nov 2024",
-    "location": "Málaga, Spain",
-    "description": "Developed an Android app for a cloud-based retail EPOS system with offline mode, customizable receipt printing, Clover SDK integration, and device-to-device communication.",
+    "role": { "en": "Lead Mobile Developer", "es": "Responsable de desarrollo móvil" },
+    "dateRange": { "en": "Oct 2023 — Nov 2024", "es": "Oct 2023 — Nov 2024" },
+    "location": { "en": "Málaga, Spain", "es": "Málaga, España" },
+    "description": {
+      "en": "I built an Android point-of-sale app with offline operation, configurable receipts, Clover SDK integration and device-to-device communication.",
+      "es": "Desarrollé un terminal de venta para Android con modo sin conexión, recibos configurables, integración del SDK de Clover y comunicación entre dispositivos."
+    },
     "tags": ["Android", "Clover SDK", "Offline-first"],
     "current": false,
     "order": 8
@@ -90,10 +114,13 @@
   {
     "id": "dspot",
     "company": "DSpot Team",
-    "role": "iOS & Android Developer",
-    "dateRange": "Jul 2021 — Nov 2024",
-    "location": "Poland (Remote)",
-    "description": "3+ years developing Android and iOS apps for DSpot's clients, including Lanetalk, the official World Bowling training app, and IDCap, a medical app that reads data from BLE-connected devices.",
+    "role": { "en": "iOS & Android Developer", "es": "Desarrollador de iOS y Android" },
+    "dateRange": { "en": "Jul 2021 — Nov 2024", "es": "Jul 2021 — Nov 2024" },
+    "location": { "en": "Poland (remote)", "es": "Polonia (remoto)" },
+    "description": {
+      "en": "I developed Android and iOS apps for clients including Lanetalk, a bowling training app, and IDCap, which reads data from Bluetooth LE devices.",
+      "es": "Desarrollé apps para Android e iOS como Lanetalk, para entrenamiento de bolos, e IDCap, que lee datos de dispositivos Bluetooth LE."
+    },
     "tags": ["Android", "iOS", "Kotlin", "Swift", "BLE"],
     "current": false,
     "order": 9
@@ -101,10 +128,13 @@
   {
     "id": "vlue",
     "company": "Vlue",
-    "role": "Android Engineer",
-    "dateRange": "Mar 2024 — Aug 2024",
-    "location": "Miami, FL (Remote)",
-    "description": "Developed the Android Rider and Driver apps for Vlue, a Miami-based ride-sharing platform that connects riders with the closest available drivers.",
+    "role": { "en": "Android Engineer", "es": "Ingeniero de Android" },
+    "dateRange": { "en": "Mar 2024 — Aug 2024", "es": "Mar 2024 — Ago 2024" },
+    "location": { "en": "Miami, FL (remote)", "es": "Miami, Florida (remoto)" },
+    "description": {
+      "en": "I built Android apps for passengers and drivers on a ride-sharing platform in Miami.",
+      "es": "Desarrollé las apps de Android para pasajeros y conductores de una plataforma de transporte en Miami."
+    },
     "tags": ["Kotlin", "Android", "HERE SDK"],
     "current": false,
     "order": 10
@@ -112,21 +142,27 @@
   {
     "id": "subzero",
     "company": "SUBZERO ICE SERVICES",
-    "role": "Senior Software Engineer",
-    "dateRange": "Oct 2022 — Oct 2023",
-    "location": "Cuba",
-    "description": "Lead Android developer building mobile applications for the company's services.",
+    "role": { "en": "Senior Software Engineer", "es": "Ingeniero sénior de software" },
+    "dateRange": { "en": "Oct 2022 — Oct 2023", "es": "Oct 2022 — Oct 2023" },
+    "location": { "en": "Cuba", "es": "Cuba" },
+    "description": {
+      "en": "I led Android development for the company’s mobile services.",
+      "es": "Lideré el desarrollo de las aplicaciones de Android de la empresa."
+    },
     "tags": [],
     "current": false,
     "order": 11
   },
   {
     "id": "freelance",
-    "company": "Freelance & Earlier Roles",
-    "role": "Android Engineer",
-    "dateRange": "2017 — 2021",
-    "location": "Spain, Miami, Cuba",
-    "description": "Developed transportation apps for truckers in Spain using Firebase, Flutter-based apps with an AWS Amplify backend, and university connectivity applications.",
+    "company": "Freelance",
+    "role": { "en": "Android Engineer", "es": "Ingeniero de Android" },
+    "dateRange": { "en": "2017 — 2021", "es": "2017 — 2021" },
+    "location": { "en": "Spain, Miami, Cuba", "es": "España, Miami, Cuba" },
+    "description": {
+      "en": "My early work included apps for truck drivers in Spain, Flutter apps backed by AWS Amplify and connectivity tools for university students.",
+      "es": "Mis primeros trabajos incluyeron apps para transportistas en España, apps de Flutter con AWS Amplify y herramientas de conectividad universitaria."
+    },
     "tags": [],
     "current": false,
     "order": 12

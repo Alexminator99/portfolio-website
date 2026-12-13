@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Alejandro Milián Morón",
+    "context": { "en": "Senior Software Engineer, LexisNexis · Apr 2025", "es": "Ingeniero sénior de software, LexisNexis · Abr 2025" },
+    "summary": {
+      "en": "Highlights Alex’s work on an offline Android point-of-sale app, his mentoring and his collaboration with product, design and QA in English and Spanish.",
+      "es": "Destaca el trabajo de Alex en un terminal de venta sin conexión para Android, su labor como mentor y la colaboración en español e inglés con producto, diseño y calidad."
+    }
+  },
+  {
+    "name": "Guelmis Martinez",
+    "context": { "en": "Direct manager · Nov 2024", "es": "Responsable directo · Nov 2024" },
+    "summary": {
+      "en": "Watched Alex grow over three years, learning quickly and communicating clearly while completing his degree.",
+      "es": "Durante tres años vio cómo Alex aprendía con rapidez y se comunicaba con claridad mientras terminaba la carrera."
+    }
+  },
+  {
+    "name": "Daniel Placencia Alvarez",
+    "context": { "en": "Teammate at Aptimyz · Oct 2024", "es": "Compañero en Aptimyz · Oct 2024" },
+    "summary": {
+      "en": "Worked with Alex for more than four years and singles out his Clover SDK integrations, Bluetooth LE experience and willingness to mentor teammates.",
+      "es": "Tras más de cuatro años de trabajo en común, destaca las integraciones con el SDK de Clover, la experiencia en Bluetooth LE y el apoyo de Alex a sus compañeros."
+    }
+  },
+  {
+    "name": "Elieser Pérez Reyes",
+    "context": { "en": "Mobile development teammate · Jan 2024", "es": "Compañero de desarrollo móvil · Ene 2024" },
+    "summary": {
+      "en": "Recognizes Alex’s ability to solve complex problems, share knowledge with the team and pay attention to quality.",
+      "es": "Reconoce la capacidad de Alex para resolver problemas complejos, compartir conocimientos con el equipo y cuidar la calidad."
+    }
+  },
+  {
+    "name": "Charles Major",
+    "context": { "en": "Senior colleague at Aptimyz Retail · Nov 2023", "es": "Compañero sénior en Aptimyz Retail · Nov 2023" },
+    "summary": {
+      "en": "Credits Alex with delivering the retail app and integrating new payment hardware on time and within budget.",
+      "es": "Destaca que Alex entregó la aplicación de venta e integró los nuevos dispositivos de pago dentro del plazo y el presupuesto previstos."
+    }
+  }
+]

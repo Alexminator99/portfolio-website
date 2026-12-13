@@ -1,6 +1,9 @@
 ---
 import { SITE } from '../consts';
+import { localeFor } from '../i18n';
+import Arrow from './Arrow.astro';
 
+const { home, text } = localeFor(Astro.url);
 const year = new Date().getFullYear();
 ---
 
@@ -9,6 +12,7 @@ const year = new Date().getFullYear();
     class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-10 sm:flex-row sm:items-center sm:justify-between"
   >
     <p class="font-mono text-xs text-ink-muted">© {year} {SITE.name}</p>
-    <p class="font-mono text-xs text-ink-muted">Built with Astro &amp; Tailwind · Crafted in Málaga</p>
+    <a class="text-link" href={`${home}#contact`}>{text.contact} <Arrow direction="right" /></a>
+    <a class="inline-flex items-center gap-1.5 text-sm text-ink-soft hover:text-accent" href="#main-content">{text.top} <Arrow direction="up" /></a>
   </div>
 </footer>

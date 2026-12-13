@@ -2,6 +2,9 @@
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import { SITE } from '../consts';
+import { localeFor } from '../i18n';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -9,22 +12,26 @@ interface Props {
   description?: string;
   image?: string;
   noindex?: boolean;
+  article?: boolean;
 }
 
+const { lang, text, path } = localeFor(Astro.url);
 const {
   title,
-  description = SITE.description,
-  image = SITE.ogImage,
+  description = SITE.description[lang],
+  image = SITE.ogImage[lang],
   noindex = false,
+  article = false,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE.shortName}` : `${SITE.name} — ${SITE.title}`;
+const pageTitle = title ? `${title} · ${SITE.shortName}` : `${SITE.shortName} — ${text.title}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImageUrl = new URL(image, Astro.site).toString();
 
-const jsonLd = {
+const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${SITE.url}/#alex`,
   name: SITE.name,
   url: SITE.url,
   jobTitle: SITE.title,
@@ -37,23 +44,36 @@ const jsonLd = {
     addressCountry: 'Spain',
   },
 };
+const jsonLd = article ? {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  inLanguage: lang,
+  mainEntityOfPage: canonical,
+  image: ogImageUrl,
+  author: person,
+} : person;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     {/* Apply saved theme before paint to avoid a flash */}
     <script is:inline>
-      if (localStorage.getItem("theme") === "light") {
-        document.documentElement.dataset.theme = "light";
-      }
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
+      } catch {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(path, Astro.site)} />
+    <link rel="alternate" hreflang="es" href={new URL(`/es${path}`, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <meta name="theme-color" content="#1a1614" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
@@ -61,8 +81,8 @@ const jsonLd = {
     <meta name="description" content={description} />
 
     {/* Open Graph */}
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
     <meta property="og:site_name" content={SITE.shortName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -70,12 +90,14 @@ const jsonLd = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={text.shareAlt} />
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={text.shareAlt} />
 
     {/* Self-hosted fonts (Fontsource) — @font-face + preload, no third-party origin */}
     <Font cssVariable="--font-fraunces" preload />
@@ -90,8 +112,20 @@ const jsonLd = {
       href="#main-content"
       class="sr-only rounded-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-bg"
     >
-      Skip to content
+      {text.skip}
     </a>
-    <slot />
+    <Navbar />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <script>
+      document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) return;
+        const action = event.target.closest<HTMLElement>('a[data-event]')?.dataset.event;
+        if (!action) return;
+        window.dispatchEvent(new CustomEvent('portfolio:action', {
+          detail: { action, language: document.documentElement.lang, page: location.pathname },
+        }));
+      });
+    </script>
   </body>
 </html>

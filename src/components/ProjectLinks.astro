@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STORES } from '../consts';
+import { localeFor } from '../i18n';
+import Arrow from './Arrow.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  placement?: 'home' | 'study' | 'article';
+}
+const { project, placement = 'home' } = Astro.props;
+const { id, data: { name, links, study, product } } = project;
+const { home, lang, text } = localeFor(Astro.url);
+const website = links.web && new URL(links.web[lang]);
+if (website && product) {
+  website.searchParams.set('utm_source', 'portfolio');
+  website.searchParams.set('utm_medium', 'referral');
+  website.searchParams.set('utm_campaign', placement);
+  website.searchParams.set('utm_content', lang);
+}
+const stores = Object.keys(STORES) as (keyof typeof STORES)[];
+---
+
+<div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+  {website && (
+    <a class="text-link" href={website} data-event={`${id}-website`}>
+      {text.visit} {name} <Arrow />
+    </a>
+  )}
+  {study && placement !== 'study' && (
+    <a class:list={['text-link', product && 'text-ink-soft']} href={`${home}work/${id}/`} data-event={`${id}-study`}>
+      {product ? text.behind : text.readStudy} <span class="sr-only">{name}</span> <Arrow direction="right" />
+    </a>
+  )}
+  {stores.map((key) => links[key] && (
+    <a class="text-link text-ink-soft" href={links[key]} data-event={`${id}-${key}`}>
+      {STORES[key]} <span class="sr-only">{name}</span> <Arrow />
+    </a>
+  ))}
+</div>

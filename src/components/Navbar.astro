@@ -1,47 +1,62 @@
 ---
 import { NAV_LINKS, SITE } from '../consts';
+import { Image } from 'astro:assets';
+import { localeFor } from '../i18n';
+import photo from '../assets/alex.jpg';
+import Arrow from './Arrow.astro';
+
+const { lang, home, path, text } = localeFor(Astro.url);
+const other = lang === 'en' ? 'es' : 'en';
+const base = path === '/' ? '' : home;
 ---
 
 <header
   class="sticky top-0 z-40 border-b border-hairline bg-bg/75 backdrop-blur-md backdrop-saturate-150"
 >
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Primary">
-    <a href="#main-content" class="font-mono text-base font-medium tracking-tight text-ink">
-      <span class="text-accent">&lt;</span>{SITE.shortName.split(' ')[0]}<span class="text-accent"
-        >/&gt;</span
-      >
+  <nav class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-5" aria-label={text.primary}>
+    <a href={home} class="flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-ink">
+      <span class="size-9 overflow-hidden rounded-full border border-hairline-strong">
+        <Image src={photo} alt="" width={112} loading="eager" class="origin-[48%_27%] scale-150" />
+      </span>
+      {SITE.shortName}
     </a>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3">
       {/* Desktop links */}
-      <ul class="hidden items-center gap-8 md:flex">
+      <ul class="mr-4 hidden items-center gap-7 lg:flex">
         {
           NAV_LINKS.map((link) => (
             <li>
               <a
-                href={link.href}
+                href={`${base}#${link}`}
                 class="text-sm text-ink-soft transition-colors duration-200 hover:text-ink"
               >
-                {link.label}
+                {text[link]}
               </a>
             </li>
           ))
         }
         <li>
           <a
-            href="#contact"
-            class="rounded-sm border border-hairline-strong px-4 py-2 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+            href={`${base}#contact`}
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent"
           >
-            Let's talk
+            {text.contact} <Arrow direction="right" />
           </a>
         </li>
       </ul>
+
+      <a href={other === 'es' ? `/es${path}` : path} hreflang={other} lang={other}
+        aria-label={other === 'es' ? 'Español' : 'English'}
+        class="inline-grid size-9 place-items-center font-mono text-sm text-ink-soft hover:text-accent">
+        {other.toUpperCase()}
+      </a>
 
       {/* Theme toggle — always visible */}
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle color theme"
+        aria-label={text.theme}
         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-hairline-strong text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
       >
         <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
@@ -49,10 +64,10 @@ import { NAV_LINKS, SITE } from '../consts';
       </button>
 
       {/* Mobile disclosure — zero-JS via <details> */}
-      <details class="group relative md:hidden">
+      <details id="mobile-nav" class="group relative lg:hidden">
         <summary
           class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-sm border border-hairline-strong text-ink [&::-webkit-details-marker]:hidden"
-          aria-label="Toggle menu"
+          aria-label={text.menu}
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 6h18M3 12h18M3 18h18" class="group-open:hidden" />
@@ -63,13 +78,13 @@ import { NAV_LINKS, SITE } from '../consts';
           class="absolute right-0 mt-3 w-48 rounded-lg border border-hairline bg-bg-elevated p-2 shadow-[var(--shadow-lift)]"
         >
           {
-            NAV_LINKS.map((link) => (
+            [...NAV_LINKS, 'contact' as const].map((link) => (
               <li>
                 <a
-                  href={link.href}
+                  href={`${base}#${link}`}
                   class="block rounded-sm px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-surface hover:text-ink"
                 >
-                  {link.label}
+                  {text[link]}
                 </a>
               </li>
             ))
@@ -81,15 +96,24 @@ import { NAV_LINKS, SITE } from '../consts';
 </header>
 
 <script>
-  const btn = document.getElementById('theme-toggle');
-  btn?.addEventListener('click', () => {
-    const isLight = document.documentElement.dataset.theme === 'light';
-    if (isLight) {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.dataset.theme = 'light';
-      localStorage.setItem('theme', 'light');
-    }
+  document.addEventListener('astro:before-swap', (event) => {
+    event.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme ?? 'dark';
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const menu = document.querySelector<HTMLDetailsElement>('#mobile-nav[open]');
+    if (menu && !event.target.closest('#mobile-nav summary')) menu.open = false;
+    if (!event.target.closest('#theme-toggle')) return;
+    const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch {}
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const menu = document.querySelector<HTMLDetailsElement>('#mobile-nav[open]');
+    if (event.key !== 'Escape' || !menu) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
   });
 </script>
