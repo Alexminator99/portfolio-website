@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import { localeFor } from '../i18n';
+import Arrow from './Arrow.astro';
+import Section from './Section.astro';
+
+const { home, lang, text } = localeFor(Astro.url);
+const articles = (await getCollection('articles')).sort((first, second) => first.data.order - second.data.order);
+---
+
+<Section id="writing" index="03" eyebrow={text.writing} title={text.writingTitle}>
+  {articles.map(({ id, data }) => (
+    <article class="reveal border-t border-hairline last:border-b">
+      <a href={`${home}writing/${id}/`} data-event={`read-${id}`} class="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 py-7 md:grid-cols-[1fr_1fr_auto] md:gap-x-10">
+        <h3 class="text-2xl group-hover:text-accent sm:text-3xl">{data.title[lang]}</h3>
+        <p class="col-start-1 row-start-2 text-ink-soft md:col-start-2 md:row-start-1">{data.description[lang]}</p>
+        <span class="text-accent"><Arrow direction="right" /></span>
+      </a>
+    </article>
+  ))}
+</Section>

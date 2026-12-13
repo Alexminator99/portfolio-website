@@ -31,6 +31,15 @@
   --color-accent: oklch(0.79 0.15 65);
   --color-accent-strong: oklch(0.68 0.18 48);
   --color-accent-soft: oklch(0.88 0.1 78);
+  --color-available: oklch(0.8 0.14 155);
+  --color-anvil: oklch(0.79 0.14 153);
+  --color-macwrench: oklch(0.79 0.13 216);
+  --color-device: oklch(0.1 0.004 52);
+  --color-bezel: oklch(0.35 0.009 59);
+  --color-metal: oklch(0.72 0.008 74);
+  --color-copper: oklch(0.54 0.16 41);
+  --color-ochre: oklch(0.81 0.15 68);
+  --color-umber: oklch(0.26 0.08 34);
 
   /* Hairlines — warm white at low alpha */
   --color-hairline: oklch(0.95 0.01 75 / 0.1);
@@ -48,10 +57,10 @@
   --text-eyebrow--line-height: 1;
   --text-lead: clamp(1.125rem, 0.9rem + 1.1vw, 1.6rem);
   --text-lead--line-height: 1.5;
-  --text-h2: clamp(2rem, 1.2rem + 3.4vw, 3.6rem);
+  --text-h2: clamp(2.1rem, 1.3rem + 2.8vw, 3.3rem);
   --text-h2--line-height: 1.04;
-  --text-display: clamp(3rem, 1rem + 9.5vw, 8rem);
-  --text-display--line-height: 0.92;
+  --text-display: min(12cqi, 4.65rem);
+  --text-display--line-height: 1.04;
 }
 
 /*
@@ -84,11 +93,14 @@
 
   --color-ink: oklch(0.24 0.02 52);
   --color-ink-soft: oklch(0.42 0.025 52);
-  --color-ink-muted: oklch(0.52 0.022 55);
+  --color-ink-muted: oklch(0.48 0.022 55);
 
-  --color-accent: oklch(0.6 0.17 46);
-  --color-accent-strong: oklch(0.53 0.18 40);
-  --color-accent-soft: oklch(0.68 0.15 52);
+  --color-accent: oklch(0.51 0.16 43);
+  --color-accent-strong: oklch(0.47 0.16 40);
+  --color-accent-soft: oklch(0.57 0.15 52);
+  --color-available: oklch(0.51 0.13 155);
+  --color-anvil: oklch(0.52 0.13 153);
+  --color-macwrench: oklch(0.52 0.13 216);
 
   --color-hairline: oklch(0.24 0.02 52 / 0.12);
   --color-hairline-strong: oklch(0.24 0.02 52 / 0.2);
@@ -124,6 +136,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     background-color: var(--color-bg);
     -webkit-text-size-adjust: 100%;
   }
@@ -196,6 +209,51 @@
 }
 
 @layer components {
+  .action {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.875rem;
+    padding: 0.65rem 1.15rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: border-color var(--dur-fast), transform var(--dur-normal) var(--ease-glide);
+  }
+  .action-primary {
+    color: var(--color-bg);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .action:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-accent);
+  }
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .disclosure {
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    padding-block: 1rem;
+    font-weight: 600;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .disclosure:hover { color: var(--color-accent); }
+
   /* Mono eyebrow label — replaces emoji/section-icon clichés */
   .eyebrow {
     font-family: var(--font-mono);
@@ -253,7 +311,7 @@
       .reveal {
         animation: rise-in linear both;
         animation-timeline: view();
-        animation-range: entry 4% cover 26%;
+        animation-range: entry 0% cover 12%;
       }
     }
   }

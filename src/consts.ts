@@ -6,23 +6,27 @@ export const SITE = {
   name: 'Alex Javier Rivas Martínez',
   shortName: 'Alex Rivas',
   title: 'Lead Mobile Engineer',
-  tagline:
-    'I craft innovative, secure, high-quality native apps for Android & iOS — and ship my own.',
-  description:
-    'Lead Mobile Engineer with 9+ years of experience building native Android & iOS apps. Expert in Kotlin, Swift, Jetpack Compose, SwiftUI, Kotlin Multiplatform, and mobile security.',
+  description: {
+    en: 'Alex Rivas, lead mobile engineer and maker of Anvil and MacWrench. Native Android, iOS and macOS apps, engineering articles and mobile consulting in Málaga, Spain.',
+    es: 'Alex Rivas, líder de desarrollo móvil y creador de Anvil y MacWrench. Apps nativas para Android, iOS y macOS, artículos técnicos y consultoría desde Málaga.',
+  },
   url: 'https://xela-dev-mobile.com',
-  locale: 'en_US',
   email: 'alex@xela-dev-mobile.com',
-  location: 'Málaga, Spain',
+  location: { en: 'Málaga, Spain', es: 'Málaga, España' },
+  calendar: 'https://calendly.com/alexminator1999/30min',
+  cv: { en: '/alex-rivas-cv-en.pdf', es: '/alex-rivas-cv-es.pdf' },
+  networks: { linkedin: 'LinkedIn', github: 'GitHub' },
+  codeSample: 'https://github.com/Alexminator99/checkout-mvi',
   currentRoles: [
     { title: 'Lead Mobile Engineer', company: 'MindGuard Group' },
     { title: 'Senior Android Engineer', company: 'Betsson Group' },
   ],
-  yearsExperience: '9+',
-  ogImage: '/og-image.png',
+  yearsExperience: 9,
+  ogImage: { en: '/og-image.png', es: '/og-image-es.png' },
   knowsAbout: [
     'Android Development',
     'iOS Development',
+    'macOS Development',
     'Kotlin',
     'Swift',
     'Jetpack Compose',
@@ -36,10 +40,6 @@ export const SITE = {
   },
 } as const;
 
-export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
-] as const;
+export const NAV_LINKS = ['products', 'work', 'writing', 'services', 'about'] as const;
+
+export const STORES = { appStore: 'App Store', playStore: 'Google Play', setapp: 'Setapp' } as const;

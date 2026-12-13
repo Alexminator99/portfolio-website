@@ -1,0 +1,24 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { localeFor, localeParams } from '../../../i18n';
+import StoryLayout from '../../../layouts/StoryLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => Boolean(data.study));
+  return projects.flatMap((project) => localeParams.map((locale) => ({
+    params: { ...locale, id: project.id }, props: { project },
+  })));
+}
+
+interface Props { project: CollectionEntry<'projects'> }
+const { project }: Props = Astro.props;
+const { study, description } = project.data;
+if (!study) throw new Error(`Missing case study for ${project.id}`);
+const { lang, text } = localeFor(Astro.url);
+const sections = (['challenge', 'approach', 'result'] as const).map((part) => ({
+  heading: text[part],
+  body: study[part][lang],
+}));
+---
+
+<StoryLayout project={project} title={study.title[lang]} description={description[lang]} sections={sections} />

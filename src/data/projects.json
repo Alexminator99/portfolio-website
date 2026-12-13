@@ -3,7 +3,25 @@
     "id": "mindguard",
     "name": "MindGuard",
     "company": "MindGuard Group",
-    "description": "Mental-health and habit-building app for Ukrainian veterans — daily physical challenges rewarded with real micro-payments, plus weekly accountability buddies. Cross-platform Kotlin Multiplatform (Android + iOS) with on-device AI exercise verification.",
+    "description": {
+      "en": "I lead mobile development for a habit-building app for Ukrainian veterans. It combines daily workouts, on-device rep counting and weekly partners for accountability.",
+      "es": "Dirijo el desarrollo móvil de una app de hábitos para veteranos ucranianos. Combina ejercicio diario, recuento de repeticiones en el dispositivo y compañeros semanales de apoyo."
+    },
+    "study": {
+      "title": { "en": "Counting reps on the phone", "es": "Contar repeticiones en el móvil" },
+      "challenge": {
+        "en": "Someone in the middle of a set needs feedback while moving. The workout also belongs to a longer routine with daily challenges, rewards and a partner. Those two experiences run on very different clocks.",
+        "es": "Quien está haciendo una serie necesita saber cómo va mientras se mueve. El entrenamiento también forma parte de una rutina de retos diarios, recompensas y apoyo entre compañeros. Cada parte tiene su propio ritmo."
+      },
+      "approach": {
+        "en": "I led the Android and iOS work with native screens in Jetpack Compose and SwiftUI, sharing business logic through Kotlin Multiplatform. The phone counts repetitions locally. Uploading video for verification is a separate step, not the source of the live count.",
+        "es": "Dirigí el trabajo en Android e iOS con interfaces nativas en Jetpack Compose y SwiftUI y lógica compartida mediante Kotlin Multiplatform. El móvil cuenta las repeticiones localmente. La subida de vídeo para verificación es un paso distinto del recuento en directo."
+      },
+      "result": {
+        "en": "People can follow their progress during the set, then return to the daily challenge and check in with their partner. The two apps share the challenge rules without having to share a camera interface.",
+        "es": "Cada persona puede ver su progreso durante la serie, volver al reto diario y hablar con su compañero. Las dos apps comparten las reglas del reto sin tener que compartir la interfaz de la cámara."
+      }
+    },
     "links": {
       "appStore": "https://apps.apple.com/us/app/mindguard-mental-resilience/id6770721628",
       "playStore": "https://play.google.com/store/apps/details?id=com.mindguard.bloom"
@@ -14,18 +32,105 @@
     "id": "anvil",
     "name": "Anvil",
     "company": "Indie",
-    "description": "Native developer toolkit for Mac, iPhone, and iPad — format, inspect, convert, generate, and debug everyday developer data (JSON, JWT, Base64, and more) with fully on-device processing. Built with SwiftUI and The Composable Architecture.",
+    "description": {
+      "en": "A native developer toolkit. Format JSON on device, test requests in HTTP Workbench and keep reusable snippets and diagrams together.",
+      "es": "Herramientas nativas para desarrollo. Formatea JSON en el dispositivo, prueba peticiones en HTTP Workbench y organiza fragmentos de código y diagramas."
+    },
+    "product": {
+      "platforms": "Mac · iPhone · iPad",
+      "icon": "../assets/anvil.png",
+      "device": "phone",
+      "preview": "../assets/anvil-home.webp",
+      "screenshot": "../assets/anvil-color-converter.webp",
+      "caption": { "en": "Anvil 2.0 preview · Color Converter on Mac", "es": "Avance de Anvil 2.0 · Conversor de color en Mac" },
+      "alt": {
+        "en": "Anvil’s Color Converter shows a turquoise swatch and its HEX, RGB, HSL, HSV and CMYK values.",
+        "es": "El conversor de Anvil presenta un tono turquesa con sus valores HEX, RGB, HSL, HSV y CMYK."
+      },
+      "comparison": {
+        "phone": "../assets/anvil-color-iphone.webp",
+        "phoneAlt": {
+          "en": "On iPhone, the color swatch sits above a single column of results, with Copy HEX at the bottom.",
+          "es": "En el iPhone, los resultados se muestran en una columna bajo la muestra de color, con el botón para copiar el valor HEX al pie."
+        },
+        "tablet": "../assets/anvil-color-ipad.webp",
+        "tabletAlt": {
+          "en": "On iPad, the tool list stays visible beside the same turquoise swatch, conversion results and matching palette.",
+          "es": "En el iPad, la lista de herramientas sigue visible junto al mismo tono turquesa, los resultados y la paleta de colores."
+        },
+        "caption": { "en": "Anvil 2.0 preview · Color Converter on iPhone and iPad", "es": "Avance de Anvil 2.0 · Conversor de color en iPhone y iPad" }
+      }
+    },
+    "study": {
+      "title": { "en": "A developer toolkit for three screen sizes", "es": "Herramientas de desarrollo para tres tamaños de pantalla" },
+      "challenge": {
+        "en": "Sometimes I need to compare a whole palette on my Mac. Other times I just want to copy a color on my phone. How much of the toolkit should stay on screen when I only need one value?",
+        "es": "A veces necesito comparar toda una paleta en el Mac. Otras, solo quiero copiar un color en el móvil. ¿Cuántas herramientas tiene sentido dejar a la vista cuando solo necesito un valor?"
+      },
+      "approach": {
+        "en": "I built Anvil with SwiftUI and the Composable Architecture. For the 2.0 redesign, I kept the tool list beside the workspace on Mac and iPad. On iPhone, the converter gets the full screen and the Copy HEX button stays within thumb’s reach.",
+        "es": "Desarrollé Anvil con SwiftUI y Composable Architecture. En el rediseño de la versión 2.0 mantuve la lista de herramientas junto al área de trabajo en el Mac y el iPad. En el iPhone, el conversor ocupa toda la pantalla y el botón para copiar el valor HEX queda al alcance del pulgar."
+      },
+      "result": {
+        "en": "The same turquoise, #2EC4B6, shows up as RGB, HSL, HSV and CMYK on all three devices. You can copy any result directly from its row. Anvil is available on the App Store for Mac, iPhone and iPad. These screens preview version 2.0.",
+        "es": "El mismo turquesa, #2EC4B6, aparece en RGB, HSL, HSV y CMYK en los tres dispositivos. Puedes copiar cada resultado desde su fila. Anvil está disponible en el App Store para Mac, iPhone y iPad. Estas capturas muestran un avance de la versión 2.0."
+      }
+    },
     "links": {
-      "appStore": "https://apps.apple.com/us/app/anvil-dev-toolset/id6775051027",
-      "web": "https://anvilmac.com"
+      "appStore": "https://apps.apple.com/app/anvil-dev-toolset/id6775051027?pt=128425603&ct=portfolio&mt=8",
+      "web": { "en": "https://anvilmac.com/en/", "es": "https://anvilmac.com/es/" }
     },
     "order": 2
+  },
+  {
+    "id": "macwrench",
+    "name": "MacWrench",
+    "company": "Indie",
+    "description": {
+      "en": "One place to update Mac apps, manage Homebrew packages, review disk cleanup and check live CPU and memory usage.",
+      "es": "Actualiza apps del Mac, gestiona paquetes de Homebrew, revisa qué archivos eliminar y consulta el uso de CPU y memoria en tiempo real."
+    },
+    "product": {
+      "platforms": "macOS · Setapp",
+      "icon": "../assets/macwrench.png",
+      "device": "laptop",
+      "preview": "../assets/macwrench-workspace.webp",
+      "screenshot": "../assets/macwrench-receipt.webp",
+      "caption": { "en": "MacWrench · Cleanup receipt", "es": "MacWrench · Resumen de limpieza" },
+      "alt": {
+        "en": "MacWrench lists removed files separately from files kept by choice and shows the remaining free space.",
+        "es": "MacWrench separa los archivos eliminados de los que se decidió conservar y muestra el espacio libre."
+      }
+    },
+    "study": {
+      "title": { "en": "Giving Mac users the final say on cleanup", "es": "Dejar la última palabra a quien usa el Mac" },
+      "challenge": {
+        "en": "A scan can tell you that a build cache is huge. It can’t tell you if you’re about to rebuild that project. Treating every large file as a problem makes a maintenance app surprisingly expensive to use.",
+        "es": "Un análisis puede detectar una caché de compilación enorme, pero no sabe si estás a punto de volver a compilar ese proyecto. Tratar cada archivo grande como un problema puede hacerte perder mucho tiempo."
+      },
+      "approach": {
+        "en": "I separated scanning from committing a change. MacWrench groups cleanup candidates by category and lets you review the selection before removal. For Homebrew packages, dependencies and release notes help answer a similar question: is now the right time to update?",
+        "es": "Separé el análisis de la ejecución. MacWrench agrupa los archivos por categoría y permite revisar la selección antes de eliminarlos. En los paquetes de Homebrew, las dependencias y las notas de versión ayudan a decidir si conviene actualizar ahora."
+      },
+      "result": {
+        "en": "Guided Review takes you from a scan to a selection you can change. After confirmation, a receipt lists what was removed, what you chose to keep and how much space is now free. MacWrench is available directly and through Setapp.",
+        "es": "La revisión guiada te lleva del análisis a una selección que puedes modificar. Tras confirmar, el resumen muestra qué se eliminó, qué decidiste conservar y cuánto espacio queda libre. MacWrench está disponible mediante descarga directa y en Setapp."
+      }
+    },
+    "links": {
+      "web": { "en": "https://macwrench.app/", "es": "https://macwrench.app/es/" },
+      "setapp": "https://setapp.com/apps/macwrench"
+    },
+    "order": 3
   },
   {
     "id": "betsson",
     "name": "Betsson Casino y Deportes",
     "company": "Betsson Group",
-    "description": "Sports-betting and casino app from Betsson Group. Building scalable, high-availability Android features on Clean Architecture, with reactive state management and real-time API integrations.",
+    "description": {
+      "en": "I build Android features for live sports and casino markets, including real-time updates and reactive state management.",
+      "es": "Desarrollo funciones de Android para deportes en directo y casino, con actualizaciones en tiempo real y gestión reactiva del estado."
+    },
     "links": {
       "playStore": "https://play.google.com/store/apps/details?id=com.betsson.android.betssonco.play"
     },
@@ -35,7 +140,10 @@
     "id": "chorus",
     "name": "Chorus",
     "company": "SIROC",
-    "description": "Fan engagement platform connecting artists with their core fans through exclusive content, live streams, and community features.",
+    "description": {
+      "en": "A community app connecting artists and fans through exclusive content and live streams.",
+      "es": "Una comunidad que conecta a artistas y seguidores mediante contenido exclusivo y emisiones en directo."
+    },
     "links": {
       "appStore": "https://apps.apple.com/us/app/chorus-the-future-is-fandom/id6738390040"
     },
@@ -45,7 +153,10 @@
     "id": "aloware-talk2",
     "name": "Aloware Talk2",
     "company": "Aloware",
-    "description": "Business phone app for sales and support teams. Real-time calls, SMS, and CRM integration using Twilio Voice SDK and WebRTC.",
+    "description": {
+      "en": "Business calling, SMS and CRM integration for sales and support teams, with Twilio Voice and WebRTC.",
+      "es": "Llamadas, SMS e integración con el CRM para equipos de ventas y soporte, con Twilio Voice y WebRTC."
+    },
     "links": {
       "playStore": "https://play.google.com/store/apps/details?id=com.aloware.talk2",
       "appStore": "https://apps.apple.com/us/app/aloware-talk-business-phone/id6461865944"
@@ -56,7 +167,25 @@
     "id": "ethermail",
     "name": "EtherMail",
     "company": "EtherMail",
-    "description": "Web3 email platform bridging Web2 and Web3. Wallet-to-wallet communication with full inbox ownership and crypto rewards.",
+    "description": {
+      "en": "I led mobile development for an email platform that brings conventional email and wallet-to-wallet messages into the same inbox.",
+      "es": "Lideré el desarrollo móvil de una plataforma que reúne el correo convencional y los mensajes entre billeteras digitales en una misma bandeja de entrada."
+    },
+    "study": {
+      "title": { "en": "Bringing wallet messages into a familiar inbox", "es": "Mensajes entre billeteras en una bandeja familiar" },
+      "challenge": {
+        "en": "Email has an established vocabulary: sender, recipient, reply. A wallet address doesn’t look like an email address, yet the person at the other end still wants to read and reply to a message.",
+        "es": "El correo tiene un vocabulario conocido: remitente, destinatario y respuesta. Aunque la dirección de una billetera no se parece a una de correo, la persona que recibe el mensaje sigue queriendo leerlo y responder."
+      },
+      "approach": {
+        "en": "As mobile lead, I worked across Android and iOS on the bridge between conventional mail and wallet-based communication. I used the familiar inbox as the starting point for both platforms, keeping the focus on the conversation rather than the underlying network.",
+        "es": "Como responsable de desarrollo móvil trabajé en la conexión del correo convencional con la comunicación entre billeteras en Android e iOS. Partí de la bandeja de entrada en ambas plataformas para dar prioridad a la conversación."
+      },
+      "result": {
+        "en": "The Android and iOS apps bring wallet-to-wallet communication to a place people already check for messages. Both are distributed through their respective app stores.",
+        "es": "Las apps de Android e iOS incorporan la comunicación entre billeteras a un lugar en el que los usuarios ya consultan sus mensajes. Ambas se distribuyen en las tiendas de sus respectivas plataformas."
+      }
+    },
     "links": {
       "playStore": "https://play.google.com/store/apps/details?id=com.ethermail.ethermail_android",
       "appStore": "https://apps.apple.com/us/app/ethermail/id6451305966"
@@ -67,16 +196,19 @@
     "id": "aptimyz",
     "name": "Aptimyz",
     "company": "Aptimyz",
-    "description": "Cloud-based retail EPOS and back-office platform. Built the Android app for Clover devices with offline mode, server-customizable receipt printing, error logging, and device-to-device communication.",
+    "description": {
+      "en": "I built an Android point of sale for Clover devices with offline mode, configurable receipts and device-to-device communication.",
+      "es": "Desarrollé un terminal de venta para Android en dispositivos Clover con modo sin conexión, recibos configurables y comunicación entre dispositivos."
+    },
     "order": 7
   },
   {
     "id": "vlue",
     "name": "Vlue",
     "company": "Vlue LLC",
-    "description": "Miami-based rideshare platform with no surge pricing. Driver and Rider apps with real-time tracking and multiple ride categories.",
-    "links": {
-      "playStore": "https://play.google.com/store/apps/details?id=com.vlue.riderapp"
+    "description": {
+      "en": "Driver and rider apps for a Miami ride service, with real-time tracking and multiple ride categories.",
+      "es": "Apps para conductores y pasajeros de un servicio de transporte en Miami, con seguimiento en tiempo real y varias categorías de viaje."
     },
     "order": 8
   },
@@ -84,7 +216,10 @@
     "id": "idcap",
     "name": "IDCap",
     "company": "DSpot Team",
-    "description": "Medical companion app for the IDCap System that reads and interprets data from BLE-connected devices. Worked on the Android (Java, Dagger, MVVM) and iOS (Swift, MVVM) apps.",
+    "description": {
+      "en": "I worked on the Android and iOS companion apps that read and interpret data from connected Bluetooth LE devices.",
+      "es": "Trabajé en las apps de Android e iOS que leen e interpretan datos de dispositivos médicos conectados por Bluetooth LE."
+    },
     "links": {
       "appStore": "https://apps.apple.com/us/app/idcap-app/id1196356229",
       "playStore": "https://play.google.com/store/apps/details?id=com.application.etect"
@@ -95,7 +230,10 @@
     "id": "lanetalk",
     "name": "Lanetalk",
     "company": "DSpot Team",
-    "description": "The official World Bowling training app, reading scores live from connected bowling centers. Worked on the Android (Java, RxJava, MVVM) and iOS (Swift, RxSwift, MVVM) apps.",
+    "description": {
+      "en": "I worked on Android and iOS training apps that read scores live from connected bowling centers.",
+      "es": "Trabajé en las apps de entrenamiento para Android e iOS que reciben puntuaciones en directo desde boleras conectadas."
+    },
     "links": {
       "appStore": "https://apps.apple.com/us/app/lanetalk-bowling/id493763132",
       "playStore": "https://play.google.com/store/apps/details?id=com.lanetalk"

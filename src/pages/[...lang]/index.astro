@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import TrustedBy from '../../components/TrustedBy.astro';
+import About from '../../components/About.astro';
+import Skills from '../../components/Skills.astro';
+import Projects from '../../components/Projects.astro';
+import Products from '../../components/Products.astro';
+import Writing from '../../components/Writing.astro';
+import Experience from '../../components/Experience.astro';
+import Services from '../../components/Services.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Contact from '../../components/Contact.astro';
+import { localeParams } from '../../i18n';
+
+export function getStaticPaths() {
+  return localeParams.map((params) => ({ params }));
+}
+---
+
+<BaseLayout>
+  <Hero />
+  <TrustedBy />
+  <Products />
+  <Projects />
+  <Writing />
+  <Services />
+  <Experience />
+  <Testimonials />
+  <About />
+  <Skills />
+  <Contact />
+</BaseLayout>

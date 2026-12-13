@@ -1,0 +1,96 @@
+[
+  {
+    "id": "format-json-offline",
+    "project": "anvil",
+    "order": 1,
+    "title": {
+      "en": "How to inspect a JSON response without uploading it",
+      "es": "Cómo revisar una respuesta JSON sin subirla a la web"
+    },
+    "description": {
+      "en": "A response looks fine in the debugger, but the app shows an empty list. Here’s how I separate a formatting problem from a data problem in Anvil.",
+      "es": "La respuesta parece correcta en el depurador, pero la app muestra una lista vacía. Así distingo un problema de formato de uno de datos en Anvil."
+    },
+    "sections": [
+      {
+        "heading": { "en": "Start with a small example", "es": "Empieza con un ejemplo pequeño" },
+        "body": {
+          "en": "Imagine the screen only shows items marked as available. Before sharing a real response with a teammate, I replace names and identifiers with invented values and cut the list down to two rows. I keep the original types, quotes and nesting. Changing any of those could hide the bug.",
+          "es": "Imagina que la pantalla solo muestra los artículos disponibles. Antes de compartir la respuesta con un compañero, sustituyo los nombres e identificadores por valores inventados y reduzco la lista a dos filas. Mantengo los tipos, las comillas y la estructura originales. Cambiarlos podría ocultar el error."
+        },
+        "example": {
+          "en": "{\n  \"items\": [\n    { \"id\": 1, \"available\": \"true\" },\n    { \"id\": 2, \"available\": false }\n  ]\n}",
+          "es": "{\n  \"items\": [\n    { \"id\": 1, \"available\": \"true\" },\n    { \"id\": 2, \"available\": false }\n  ]\n}"
+        }
+      },
+      {
+        "heading": { "en": "Valid JSON can still be wrong", "es": "Un JSON válido puede contener un error" },
+        "body": {
+          "en": "I paste the example into JSON Format/Validate in Anvil and format it on the device. Both rows are valid JSON. Look at the first one, though: the quotes make “true” a string. A filter that requires the Boolean true won’t match either row. A strict decoder may reject the whole response before the filter even runs.",
+          "es": "Pego el ejemplo en JSON Format/Validate de Anvil y le doy formato en el dispositivo. Las dos filas son JSON válido. Pero en la primera, las comillas convierten “true” en una cadena de texto. Si el filtro exige el booleano true, no pasará ninguna fila. Un decodificador estricto podría rechazar toda la respuesta antes de aplicar el filtro."
+        }
+      },
+      {
+        "heading": { "en": "Change one thing, then test it", "es": "Cambia una sola cosa y comprueba el resultado" },
+        "body": {
+          "en": "I keep the failing sample and make a second copy with the quotes removed from the first value. I run both through the app’s decoder and check that the corrected sample returns item 1. That pair makes a useful regression test. If the contract says Boolean, I’d rather find where the string was introduced than silently convert every string in the app.",
+          "es": "Guardo el ejemplo que falla y creo una copia sin las comillas del primer valor. Paso ambos por el decodificador de la app y compruebo que la copia corregida devuelve el artículo 1. Ya tengo un caso de prueba para evitar regresiones. Si el contrato exige un booleano, prefiero averiguar dónde se introdujo la cadena antes que convertir cualquier texto en la app."
+        }
+      },
+      {
+        "heading": { "en": "Keep sending separate", "es": "Separa el análisis del envío" },
+        "body": {
+          "en": "None of that needs a network request. I open HTTP Workbench only if I need a fresh response. Before pressing Send, I check the host, method, headers and body. Formatting a local copy and contacting a server are two different decisions.",
+          "es": "Nada de esto requiere una petición de red. Solo abro HTTP Workbench si necesito otra respuesta del servidor. Antes de enviar reviso el destino, el método, las cabeceras y el cuerpo. Dar formato a una copia local y contactar con un servidor son dos decisiones distintas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "mac-cleanup-estimates",
+    "project": "macwrench",
+    "order": 2,
+    "title": {
+      "en": "Why your Mac cleanup estimate isn’t your free space",
+      "es": "Por qué la estimación de limpieza no es el espacio libre del Mac"
+    },
+    "description": {
+      "en": "A scan, a selection and a cleanup receipt answer three different questions. Mixing up those numbers makes even a successful cleanup look wrong.",
+      "es": "El análisis, la selección y el resumen de limpieza responden a preguntas distintas. Confundir sus cifras puede hacer que una limpieza correcta parezca un error."
+    },
+    "sections": [
+      {
+        "heading": { "en": "What could I remove?", "es": "¿Qué podría eliminar?" },
+        "body": {
+          "en": "Imagine a scan finds 6 GB of build files, 2 GB of downloads and 1 GB of logs. That adds up to 9 GB of candidates. A scan can measure a folder, but it can’t know that the installer in Downloads is the only copy you need for an offline demo tomorrow.",
+          "es": "Imagina que un análisis encuentra 6 GB de archivos de compilación, 2 GB de descargas y 1 GB de registros. En total, 9 GB que podrías eliminar. El análisis puede medir una carpeta, pero no sabe que el instalador de Descargas es la única copia que necesitas para una demo sin conexión mañana."
+        }
+      },
+      {
+        "heading": { "en": "What did I choose?", "es": "¿Qué he elegido?" },
+        "body": {
+          "en": "In MacWrench I review the categories and paths before confirming. In this example I keep the downloads. If I’m about to compile the same project again, I might keep its build files too. I’m interested in the cost of recreating those files as much as the space they take up.",
+          "es": "En MacWrench reviso las categorías y las rutas antes de confirmar. En este ejemplo conservo las descargas. Si voy a volver a compilar el mismo proyecto, quizá conserve también sus archivos de compilación. Me importa tanto el coste de regenerarlos como el espacio que ocupan."
+        },
+        "example": {
+          "en": "Found by scan         9 GB\nKeep downloads       −2 GB\nSelected for cleanup  7 GB",
+          "es": "Detectados                 9 GB\nConservar descargas       −2 GB\nSeleccionados para borrar  7 GB"
+        }
+      },
+      {
+        "heading": { "en": "What actually changed?", "es": "¿Qué ha cambiado realmente?" },
+        "body": {
+          "en": "Suppose the Mac starts with 40 GB free. The cleanup removes the selected 7 GB, but another app writes 1 GB while it runs. The disk now has 46 GB free. In that example, 9 GB found, 7 GB removed and a 6 GB increase in free space are all correct.",
+          "es": "Supón que el Mac empieza con 40 GB libres. La limpieza elimina los 7 GB seleccionados, pero otra app escribe 1 GB durante el proceso. Ahora quedan 46 GB libres. En este ejemplo, detectar 9 GB, eliminar 7 GB y ganar 6 GB de espacio libre son tres resultados correctos."
+        }
+      },
+      {
+        "heading": { "en": "A receipt worth keeping", "es": "Un resumen que merece la pena guardar" },
+        "body": {
+          "en": "That’s why I show removed items, files kept by choice and current free space separately in the receipt. If you see a smaller increase than you expected, start by checking the paths on the receipt against your selection. Repeating the scan alone won’t tell you what happened in the previous run.",
+          "es": "Por eso el resumen distingue entre archivos eliminados, archivos que decidiste conservar y espacio libre actual. Si has ganado menos espacio del esperado, compara las rutas del resumen con tu selección. Repetir el análisis por sí solo no te dirá qué pasó en la limpieza anterior."
+        }
+      }
+    ]
+  }
+]

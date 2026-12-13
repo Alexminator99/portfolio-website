@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { localeFor } from '../i18n';
+import ProjectLinks from './ProjectLinks.astro';
+import Section from './Section.astro';
+
+const { lang, text, home } = localeFor(Astro.url);
+const products = (await getCollection('projects', ({ data }) => Boolean(data.product)))
+  .sort((first, second) => first.data.order - second.data.order);
+---
+
+<Section id="products" index="01" eyebrow={text.products} title={text.productTitle}>
+  <div class="grid gap-6 md:grid-cols-2">
+    {products.map((project) => {
+      const { id, data: { product, name, description } } = project;
+      return product && (
+        <article id={id} class="surface reveal flex min-w-0 flex-col overflow-hidden">
+          <div class="flex flex-1 flex-col p-5 sm:p-7">
+            <div class="flex items-center gap-4">
+              <Image src={product.icon} width={120} class="size-14 rounded-md" alt="" />
+              <div>
+                <h3 class="text-3xl text-ink">{name}</h3>
+                <p class="mt-1 font-mono text-xs text-ink-muted">{product.platforms}</p>
+              </div>
+            </div>
+            <p class="mt-5 mb-3 flex-1 leading-relaxed text-ink-soft">{description[lang]}</p>
+            <ProjectLinks project={project} />
+          </div>
+          <a class:list={['product-shot', product.device === 'phone' ? 'text-anvil' : 'text-macwrench']}
+            href={`${home}work/${id}/`} data-event={`${id}-study`} aria-label={`${text.behind}: ${name}`}>
+            <span class="mb-3 block font-mono text-xs text-ink-soft">{product.caption[lang]}</span>
+            <Image src={product.screenshot} alt={product.alt[lang]} widths={[480, 800, 1000]}
+              sizes="(max-width: 767px) 90vw, (max-width: 1152px) 44vw, 485px" quality={90} />
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</Section>
+
+<style>
+  .product-shot {
+    display: block;
+    aspect-ratio: 1.8;
+    padding: 4% 6% 0;
+    overflow: hidden;
+    background:
+      linear-gradient(120deg, color-mix(in oklch, currentColor 28%, transparent), transparent),
+      color-mix(in oklch, currentColor 12%, var(--color-bg));
+  }
+  .product-shot:focus-visible { outline-offset: -4px; }
+  .product-shot img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--dur-slow) var(--ease-glide);
+  }
+  .product-shot:hover img { transform: translateY(-2%); }
+</style>

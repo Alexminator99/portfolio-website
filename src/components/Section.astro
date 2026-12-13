@@ -16,10 +16,10 @@ const { index, eyebrow, title, intro, class: className, ...rest } = Astro.props;
 const hasHeader = Boolean(index || eyebrow || title);
 ---
 
-<section class:list={['mx-auto w-full max-w-6xl px-5 py-24 sm:py-32', className]} {...rest}>
+<section class:list={['mx-auto w-full max-w-6xl px-5 py-12 sm:py-16', className]} {...rest}>
   {
     hasHeader && (
-      <header class="reveal mb-12 sm:mb-16">
+      <header class="reveal mb-7 sm:mb-9">
         {(index || eyebrow) && (
           <div class="flex items-center gap-3">
             {index && <span class="eyebrow text-accent">{index}</span>}
@@ -27,7 +27,7 @@ const hasHeader = Boolean(index || eyebrow || title);
             {eyebrow && <span class="eyebrow">{eyebrow}</span>}
           </div>
         )}
-        {title && <h2 class="mt-5 max-w-3xl text-h2 text-ink">{title}</h2>}
+        {title && <h2 class="mt-3 max-w-3xl text-h2 text-ink">{title}</h2>}
         {intro && <p class="mt-4 max-w-2xl text-lead text-ink-soft">{intro}</p>}
       </header>
     )

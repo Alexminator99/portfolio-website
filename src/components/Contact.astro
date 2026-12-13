@@ -1,52 +1,41 @@
 ---
-import Section from './Section.astro';
 import { SITE } from '../consts';
+import { localeFor } from '../i18n';
+import Arrow from './Arrow.astro';
+import Section from './Section.astro';
 
+const { lang, text } = localeFor(Astro.url);
 const links = [
-  { label: 'Schedule a call', value: 'Book 30 min', href: 'https://calendly.com/alexminator1999/30min', external: true },
-  { label: 'LinkedIn', value: 'in/alexminator1999', href: SITE.social.linkedin, external: true },
-  { label: 'GitHub', value: 'Alexminator99', href: SITE.social.github, external: true },
+  { label: text.schedule, value: text.book, href: `${SITE.calendar}?utm_source=portfolio&utm_medium=referral&utm_campaign=contact`, event: 'schedule' },
+  { label: SITE.networks.linkedin, value: new URL(SITE.social.linkedin).pathname.slice(1), href: SITE.social.linkedin, event: 'linkedin' },
+  { label: SITE.networks.github, value: new URL(SITE.social.github).pathname.slice(1), href: SITE.social.github, event: 'github' },
 ];
 ---
 
-<Section id="contact" index="07" eyebrow="Contact">
-  <div class="reveal grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-    <div>
-      <h2 class="max-w-2xl text-h2 text-ink">
-        Let's build something <span class="accent-text">worth shipping.</span>
-      </h2>
-      <p class="mt-5 max-w-xl text-lead text-ink-soft">
-        Open to senior / lead mobile roles, consulting, and security audits. The fastest way to reach
-        me is email.
-      </p>
-      <a
-        href={`mailto:${SITE.email}`}
-        class="group mt-8 inline-flex items-center gap-3 font-display text-2xl font-semibold text-ink transition-colors duration-200 hover:text-accent sm:text-3xl"
-      >
-        {SITE.email}
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="transition-transform duration-200 group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+<Section id="contact" index="09" eyebrow={text.contactLabel}>
+  <div class="reveal grid gap-9 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
+    <div class="min-w-0">
+      <h2 class="max-w-2xl text-h2">{text.contactTitle}</h2>
+      <p class="mt-5 max-w-xl text-lg text-ink-soft sm:text-xl">{text.contactNote}</p>
+      <a class="mt-6 inline-flex max-w-full items-center gap-2 font-display text-base font-semibold text-accent hover:underline min-[370px]:text-xl sm:text-3xl"
+        href={`mailto:${SITE.email}?subject=${encodeURIComponent(text.mailSubject)}`} data-event="email">
+        <span class="wrap-anywhere">{SITE.email}</span> <Arrow />
       </a>
     </div>
-
-    <ul class="space-y-px overflow-hidden rounded-lg border border-hairline">
-      {
-        links.map((l) => (
-          <li>
-            <a
-              href={l.href}
-              target={l.external ? '_blank' : undefined}
-              rel={l.external ? 'noopener' : undefined}
-              class="flex items-center justify-between gap-4 bg-bg px-5 py-4 transition-colors duration-200 hover:bg-surface"
-            >
-              <span class="eyebrow">{l.label}</span>
-              <span class="flex items-center gap-2 font-mono text-sm text-ink">
-                {l.value}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink-muted"><path d="M7 17L17 7M9 7h8v8" /></svg>
-              </span>
-            </a>
-          </li>
-        ))
-      }
+    <ul class="divide-y divide-hairline overflow-hidden rounded-lg border border-hairline">
+      {links.map(({ label, value, href, event }) => (
+        <li>
+          <a href={href} data-event={event} class="flex flex-wrap items-center justify-between gap-2 px-4 py-4 hover:bg-surface focus-visible:-outline-offset-4 sm:px-5">
+            <span class="text-sm text-ink-soft">{label}</span>
+            <span class="flex items-center gap-2 font-mono text-xs text-ink sm:text-sm">{value} <Arrow /></span>
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={SITE.cv[lang]} download data-event="download-cv" class="flex items-center justify-between gap-2 px-4 py-4 text-sm text-accent hover:bg-surface focus-visible:-outline-offset-4 sm:px-5">
+          {text.cv} <Arrow direction="down" />
+        </a>
+      </li>
     </ul>
   </div>
 </Section>
